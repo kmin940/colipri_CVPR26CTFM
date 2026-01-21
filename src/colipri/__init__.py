@@ -9,3 +9,6 @@ __all__ = [
     "load_sample_ct",
     "ZeroShotImageClassificationPipeline",
 ]
+
+__version__ = "0.1.0"
+
