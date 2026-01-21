@@ -52,7 +52,8 @@ Fine-tuning COLIPRI is typically not necessary to obtain good performance in dow
 ### Installation
 
 ```shell
-pip install git+https://huggingface.co/microsoft/colipri.git
+git clone https://huggingface.co/microsoft/colipri
+pip install --quiet ./colipri
 ```
 
 ### Usage examples
