@@ -63,7 +63,7 @@ def get_model(
         accelerate_logger = logging.getLogger("accelerate.utils.modeling")
         old_level = accelerate_logger.getEffectiveLevel()
         accelerate_logger.setLevel(logging.ERROR)
-        model = load_checkpoint_and_dispatch(model, checkpoint_path)
+        model = load_checkpoint_and_dispatch(model, str(checkpoint_path))
         accelerate_logger.setLevel(old_level)
     set_verbosity(transformers_verbosity)
 
