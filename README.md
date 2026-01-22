@@ -127,8 +127,6 @@ Underlying biases of the training datasets may not be well characterized.
 
 <!-- Total emissions (in grams of CO2eq) and additional considerations, such as electricity usage, go here. Edit the suggested text below accordingly -->
 
-<!-- Carbon emissions can be estimated using the [Machine Learning Impact calculator](https://mlco2.github.io/impact#compute) presented in [Lacoste et al. (2019)](https://arxiv.org/abs/1910.09700). -->
-
 - **Hardware type:** NVIDIA A100 GPUs
 - **Hours used:** 72 hours × 4 GPUs = 288 GPU-hours
 - **Cloud provider:** Azure
