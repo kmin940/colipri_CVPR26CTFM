@@ -5,7 +5,7 @@ language:
 pipeline_tag: zero-shot-image-classification
 ---
 
-# Model card for COLIPRI
+# COLIPRI
 
 <!-- Provide a quick summary of what the model is/does. -->
 
