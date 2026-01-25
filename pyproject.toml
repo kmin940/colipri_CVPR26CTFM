@@ -9,7 +9,7 @@ authors = [
 requires-python = ">=3.10"
 dependencies = [
     "accelerate",
-    "dynamic-network-architectures@git+https://github.com/fepegar/dynamic-network-architectures.git@88ad3c9",
+    "dynamic-network-architectures>=0.4.3",
     "huggingface-hub",
     "hydra-core",
     "jaxtyping",

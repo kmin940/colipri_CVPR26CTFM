@@ -255,7 +255,7 @@ types = [
 [package.metadata]
 requires-dist = [
     { name = "accelerate" },
-    { name = "dynamic-network-architectures", git = "https://github.com/fepegar/dynamic-network-architectures.git?rev=88ad3c9" },
+    { name = "dynamic-network-architectures", specifier = ">=0.4.3" },
     { name = "huggingface-hub" },
     { name = "hydra-core" },
     { name = "jaxtyping" },
@@ -514,8 +514,8 @@ wheels = [
 
 [[package]]
 name = "dynamic-network-architectures"
-version = "0.4.2"
-source = { git = "https://github.com/fepegar/dynamic-network-architectures.git?rev=88ad3c9#88ad3c9a1c277b67fd3c9a14cca6c6194d569571" }
+version = "0.4.3"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "einops" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
@@ -523,6 +523,7 @@ dependencies = [
     { name = "timm" },
     { name = "torch" },
 ]
+sdist = { url = "https://files.pythonhosted.org/packages/bb/26/d71666ae0bc736b39387171cb8e198ba100984bc399b383f5b26b6cfa233/dynamic_network_architectures-0.4.3.tar.gz", hash = "sha256:693194e6c99e0da7dfc693e740bd2a79880f0a70888d305d5702d8afeed1b680", size = 28291, upload-time = "2026-01-23T14:10:49.986Z" }
 
 [[package]]
 name = "einops"
