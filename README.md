@@ -2,6 +2,7 @@
 license: mit
 language:
 - en
+library_name: colipri
 pipeline_tag: zero-shot-image-classification
 ---
 
