@@ -39,6 +39,7 @@ demo = [
 dev = [
     "ipykernel",
     "ipywidgets",
+    "pytest-sugar>=1.1.1",
 ]
 types = ["ty"]
 
