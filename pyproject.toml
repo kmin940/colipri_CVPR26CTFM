@@ -41,6 +41,9 @@ dev = [
     "ipywidgets",
     "pytest-sugar>=1.1.1",
 ]
+maintain = [
+    "bump-my-version",
+]
 types = ["ty"]
 
 [build-system]
@@ -69,3 +72,18 @@ ignore = [
 
 [tool.ruff.lint.isort]
 force-single-line = true
+
+[tool.bumpversion]
+current_version = "0.1.0"
+commit = true
+tag = true
+
+[[tool.bumpversion.files]]
+filename = "pyproject.toml"
+search = 'version = "{current_version}"'
+replace = 'version = "{new_version}"'
+
+[[tool.bumpversion.files]]
+filename = "src/colipri/__init__.py"
+search = '__version__ = "{current_version}"'
+replace = '__version__ = "{new_version}"'
