@@ -1,8 +1,12 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 import torch
 import torchio as tio
 from hydra.utils import instantiate
+from omegaconf import DictConfig
+from omegaconf import OmegaConf
 from transformers import BertTokenizer
 from transformers.tokenization_utils_base import BatchEncoding
 
@@ -15,12 +19,50 @@ from .types import TypeStringOrStrings
 from .types import TypeTextAttentionMask
 from .types import TypeTextTokenIds
 
+PROCESSOR_TARGET = "colipri.processor.Processor"
 
-def get_processor(*, image_only: bool = False, **kwargs) -> Processor:
-    overrides = []
-    for key, value in kwargs.items():
-        overrides.append(f"{key}={value}")
-    config = load_processor_config(overrides=overrides)
+
+def get_processor(
+    *,
+    config: TypePath | DictConfig | None = None,
+    image_only: bool = False,
+    **kwargs,
+) -> Processor:
+    """Create a :class:`Processor` instance.
+
+    Args:
+        config: Optional custom config. Can be a path to a YAML file or a
+            ``DictConfig``. If the config is a transform-only config (e.g., as
+            exported by estereo), it is automatically wrapped into a full
+            processor config using the default tokenizer. When ``None``, the
+            built-in default config is used.
+        image_only: If ``True``, the tokenizer is disabled.
+        **kwargs: Hydra-style dot-list overrides applied on top of the config.
+
+    Returns:
+        A configured :class:`Processor` instance.
+    """
+    overrides = [f"{key}={value}" for key, value in kwargs.items()]
+
+    if config is None:
+        config = load_processor_config(overrides=overrides or None)
+    else:
+        if isinstance(config, (str, Path)):
+            config = OmegaConf.load(config)
+        assert isinstance(config, DictConfig)
+
+        # If the config is a transform (not a full Processor config), wrap it
+        # into a complete processor config using the default tokenizer.
+        is_full_processor_config = config.get("_target_") == PROCESSOR_TARGET
+        if not is_full_processor_config:
+            default_config = load_processor_config()
+            default_config.image_transform = config
+            config = default_config
+
+        if overrides:
+            config = OmegaConf.merge(config, OmegaConf.from_dotlist(overrides))
+            assert isinstance(config, DictConfig)
+
     if image_only:
         config.tokenizer = None
     return instantiate(config)

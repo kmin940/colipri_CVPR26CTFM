@@ -8,6 +8,8 @@ from accelerate import init_empty_weights
 from accelerate import load_checkpoint_and_dispatch
 from einops import rearrange
 from hydra.utils import instantiate
+from omegaconf import DictConfig
+from omegaconf import OmegaConf
 from safetensors.torch import load_model
 from safetensors.torch import save_model
 from torch import nn
@@ -38,17 +40,42 @@ from .text import TextEncoder
 def get_model(
     checkpoint_path: TypePath | None = None,
     *,
+    config: TypePath | DictConfig | None = None,
     pretrained: bool = True,
     image_only: bool = False,
     **kwargs,
 ) -> Model:
+    """Create a :class:`Model` instance.
+
+    Args:
+        checkpoint_path: Path to a ``.safetensors`` checkpoint. When ``None``
+            and ``pretrained`` is ``True``, the pretrained weights are
+            downloaded from the Hugging Face Hub.
+        config: Optional custom model config. Can be a path to a YAML file or
+            a ``DictConfig``. When ``None``, the built-in default config is
+            used.
+        pretrained: If ``True`` and ``checkpoint_path`` is ``None``, download
+            the pretrained weights.
+        image_only: If ``True``, the text encoder is disabled.
+        **kwargs: Hydra-style dot-list overrides applied on top of the config.
+
+    Returns:
+        A configured :class:`Model` instance.
+    """
     if pretrained and checkpoint_path is None:
         checkpoint_path = download_weights()
 
-    overrides = []
-    for key, value in kwargs.items():
-        overrides.append(f"{key}={value}")
-    config = load_model_config(overrides=overrides)
+    overrides = [f"{key}={value}" for key, value in kwargs.items()]
+
+    if config is None:
+        config = load_model_config(overrides=overrides or None)
+    else:
+        if isinstance(config, (str, Path)):
+            config = OmegaConf.load(config)
+        assert isinstance(config, DictConfig)
+        if overrides:
+            config = OmegaConf.merge(config, OmegaConf.from_dotlist(overrides))
+            assert isinstance(config, DictConfig)
 
     if image_only:
         config.text_encoder = None
