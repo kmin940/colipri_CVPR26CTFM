@@ -91,8 +91,8 @@ Now, let's instantiate the model and processor.
 >>> pipeline = ZeroShotImageClassificationPipeline(model, processor)
 >>> pipeline(image, ["No lung nodules", "Lung nodules"])
 [
-    {'score': 0.005, 'label': 'No lung nodules'},
-    {'score': 0.995, 'label': 'Lung nodules'}
+    {'score': 0.0007, 'label': 'No lung nodules'},
+    {'score': 0.9993, 'label': 'Lung nodules'}
 ]
 ```
 

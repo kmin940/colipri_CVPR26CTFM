@@ -39,6 +39,7 @@ demo = [
 dev = [
     "ipykernel",
     "ipywidgets",
+    "pip>=26.1.2",
     "pytest-sugar>=1.1.1",
 ]
 maintain = [
