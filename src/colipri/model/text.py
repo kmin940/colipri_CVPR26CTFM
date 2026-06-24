@@ -16,7 +16,7 @@ class TextEncoder(nn.Module, ModelMixin):
         if hasattr(backbone, "bert"):
             bert = backbone.bert
             assert isinstance(bert, BertModel)
-            bert.pooler = None  # we use our own pooler
+            bert.pooler = None  # ty: ignore[unresolved-attribute]  # we use our own pooler
             backbone = bert
         self.backbone = backbone
         self.pooler = pooler

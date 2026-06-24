@@ -69,7 +69,7 @@ class ImageEncoder(nn.Module, ModelMixin):
                 overlap,
             )
             patch_loader = tio.SubjectsLoader(grid_sampler)  # type: ignore[reportArgumentType]
-            aggregator = tio.data.GridAggregator(
+            aggregator = tio.GridAggregator(
                 grid_sampler,
                 downsampling_factor=patch_size,
             )
