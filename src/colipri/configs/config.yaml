@@ -8,3 +8,4 @@ spacing: 2 # mm
 padding_mode: minimum
 image_embed_dim: 864
 projection_dim: 768
+orientation: RAS

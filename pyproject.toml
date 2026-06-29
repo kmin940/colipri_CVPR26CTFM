@@ -15,7 +15,7 @@ dependencies = [
     "jaxtyping",
     "safetensors",
     "timm<1.0.23",  # RuntimeError related to position embeddings in 1.0.23
-    "torchio>=0.21.1",
+    "torchio>=1.1.0,<2",
     "tqdm",
     "transformers",
     "typer",

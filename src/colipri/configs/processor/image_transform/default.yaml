@@ -2,12 +2,14 @@
 # adapted for Colipri needs.
 _target_: torchio.transforms.augmentation.composition.Compose
 transforms:
-  - _target_: torchio.transforms.preprocessing.spatial.to_orientation.ToOrientation
+  to_orientation:
+    _target_: torchio.transforms.preprocessing.spatial.to_orientation.ToOrientation
     copy: true
     exclude: null
     include: null
-    orientation: SAR
-  - _target_: torchio.transforms.preprocessing.spatial.resample.Resample
+    orientation: ${orientation}
+  resample:
+    _target_: torchio.transforms.preprocessing.spatial.resample.Resample
     antialias: false
     copy: true
     exclude: null
@@ -17,10 +19,12 @@ transforms:
     pre_affine_name: null
     scalars_only: false
     target: ${spacing}
-  - _target_: torchio.transforms.preprocessing.intensity.clamp.Clamp
+  clamp:
+    _target_: torchio.transforms.preprocessing.intensity.clamp.Clamp
     out_min: -1000
     out_max: 1000
-  - _target_: torchio.transforms.preprocessing.intensity.rescale.RescaleIntensity
+  rescale_intensity:
+    _target_: torchio.transforms.preprocessing.intensity.rescale.RescaleIntensity
     copy: true
     exclude: null
     in_min_max:
@@ -34,7 +38,8 @@ transforms:
     percentiles:
       - 0
       - 100
-  - _target_: torchio.transforms.preprocessing.spatial.crop_or_pad.CropOrPad
+  crop_or_pad:
+    _target_: torchio.transforms.preprocessing.spatial.crop_or_pad.CropOrPad
     copy: true
     exclude: null
     include: null
