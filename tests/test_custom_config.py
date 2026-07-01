@@ -75,10 +75,15 @@ class TestGetProcessorCustomConfig:
         resolved_processor_config: DictConfig,
     ) -> None:
         """Full processor DictConfig → Processor matching that config."""
-        # Remove all but the first transform to distinguish from default (5 transforms)
-        resolved_processor_config.image_transform.transforms = (
-            resolved_processor_config.image_transform.transforms[:1]
-        )
+        # Remove all but the first transform to distinguish from default (5
+        # transforms). The transforms are stored as a named mapping
+        # (e.g. {"to_orientation": ..., "resample": ...}), so keep only the
+        # first key.
+        transforms = resolved_processor_config.image_transform.transforms
+        first_key = next(iter(transforms))
+        resolved_processor_config.image_transform.transforms = {
+            first_key: transforms[first_key]
+        }
         processor = get_processor(
             config=resolved_processor_config,
             image_only=True,
