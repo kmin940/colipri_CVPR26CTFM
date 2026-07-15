@@ -1,6 +1,6 @@
 [project]
 name = "colipri"
-version = "0.1.2"
+version = "0.1.3"
 description = "Vision-language encoder for chest CT scans and reports."
 readme = "README.md"
 authors = [
@@ -75,7 +75,7 @@ ignore = [
 force-single-line = true
 
 [tool.bumpversion]
-current_version = "0.1.2"
+current_version = "0.1.3"
 commit = true
 tag = true
 
