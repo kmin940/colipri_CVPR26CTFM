@@ -36,7 +36,10 @@ class TextEncoder(nn.Module, ModelMixin):
         output = self.backbone(token_ids, attention_mask=attention_mask)
         embeddings = output["last_hidden_state"]
         if pool:
-            embeddings = self.pooler(embeddings)
+            embeddings = self.pooler(
+                embeddings,
+                attention_mask=attention_mask,
+            )
         if normalize:
             embeddings = F.normalize(embeddings, dim=1)
         return embeddings

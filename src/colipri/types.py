@@ -2,6 +2,7 @@ import os
 from typing import TypeAlias
 
 import torchio as tio
+from jaxtyping import Bool
 from jaxtyping import Float
 from jaxtyping import Int64
 from torch import Tensor
@@ -25,6 +26,7 @@ TypeImagesTensor: TypeAlias = Float[Tensor, "batch 1 x_in y_in z_in"]
 
 TypeTextTokenIds: TypeAlias = Int64[Tensor, "batch text_length"]
 TypeTextAttentionMask: TypeAlias = Int64[Tensor, "batch text_length"]
+TypeValidTokenMask: TypeAlias = Bool[Tensor, "batch sequence_length"]
 
 # Outputs
 TypeSequenceEmbeddings: TypeAlias = Float[Tensor, "batch sequence_length embed_dim"]
