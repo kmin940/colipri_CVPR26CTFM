@@ -88,3 +88,14 @@ replace = 'version = "{new_version}"'
 filename = "src/colipri/__init__.py"
 search = '__version__ = "{current_version}"'
 replace = '__version__ = "{new_version}"'
+
+[[tool.bumpversion.files]]
+filename = "uv.lock"
+search = '''
+name = "colipri"
+version = "{current_version}"
+'''
+replace = '''
+name = "colipri"
+version = "{new_version}"
+'''
