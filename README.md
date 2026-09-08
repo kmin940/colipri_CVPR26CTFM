@@ -6,6 +6,21 @@ library_name: colipri
 pipeline_tag: zero-shot-image-classification
 ---
 
+> **Note — this is a fork.** The COLIPRI model and all code under `src/` were
+> created by Microsoft and are mirrored here from
+> [huggingface.co/microsoft/colipri](https://huggingface.co/microsoft/colipri)
+> under the MIT License (see [`LICENSE`](LICENSE)). Upstream history is preserved
+> unmodified.
+>
+> This fork adds [`documentation/COLIPRI_CVPR26CTFM/`](documentation/COLIPRI_CVPR26CTFM/):
+> a Dockerised feature-extraction wrapper for the CVPR 2026 CT-FM challenge.
+>
+> The `model.safetensors` checkpoint is **not** included. Fetch it from upstream:
+>
+> ```bash
+> hf download microsoft/colipri model.safetensors --local-dir .
+> ```
+
 # COLIPRI
 
 <!-- Provide a quick summary of what the model is/does. -->

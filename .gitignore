@@ -6,7 +6,19 @@ dist/
 wheels/
 *.egg-info
 
+*.tar.gz
+
 # Virtual environments
 .venv
 
 .vscode/
+
+# Model weights: not redistributed here, fetch from the upstream HF repo with
+#   hf download microsoft/colipri model.safetensors --local-dir .
+model.safetensors
+
+# Local Claude session transcripts
+CLAUDE_LOG.md
+
+# Papers / preprints (link, don't redistribute)
+*.pdf
