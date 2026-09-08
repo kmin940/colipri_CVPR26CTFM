@@ -66,7 +66,7 @@ def build_transform(
 
     Returns:
         A TorchIO transform that maps a :class:`torchio.Subject` to a
-        preprocessed subject whose ``image`` is a 1 x 160 x 160 x 160 tensor.
+        preprocessed subject whose ``image`` is a 1 x 192 x 192 x 192 tensor.
     """
     config = load_processor_config().image_transform
     config.transforms.resample.antialias = antialias
