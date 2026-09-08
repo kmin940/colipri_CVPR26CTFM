@@ -4,7 +4,7 @@ Docker submission package for the [CVPR 2026 Foundation Models for 3D CT Challen
 using [COLIPRI-CRM](https://huggingface.co/microsoft/colipri) (Microsoft Health Futures) as a
 frozen 3D CT feature extractor.
 
-Same I/O contract as the Merlin package: the container is dataset-agnostic, any folder of
+Tthe container is dataset-agnostic, any folder of
 `.nii.gz` scans is accepted, binary foreground masks are used when present, and one `.h5`
 is written per case (dataset key `y_hat`).
 
@@ -49,8 +49,6 @@ docker images | grep colipri_lp
 
 ## Run
 
-### AMOS-clf-tr-val (CVPR26 challenge data)
-
 ROI diseases use binary fg_masks; non-ROI diseases run without `MASKS_DIR`.
 
 ```bash
@@ -65,17 +63,6 @@ docker run --gpus '"device=0"' -m 32G --rm --network none \
 docker run --gpus '"device=0"' -m 32G --rm --network none \
     -v /path/to/amos-clf-tr-val/images/:/workspace/inputs/ \
     -v $PWD/outputs_amos_nonroi/:/workspace/outputs/ \
-    colipri_lp:latest /bin/bash -c "sh extract_feat_LP.sh"
-```
-
-### COVID-CT / LUNA25
-
-No fg_masks → non-ROI mode (centre crop).
-
-```bash
-docker run --gpus '"device=0"' -m 32G --rm --network none \
-    -v /path/to/COVID-CT/images/:/workspace/inputs/ \
-    -v $PWD/outputs_covid/:/workspace/outputs/ \
     colipri_lp:latest /bin/bash -c "sh extract_feat_LP.sh"
 ```
 
