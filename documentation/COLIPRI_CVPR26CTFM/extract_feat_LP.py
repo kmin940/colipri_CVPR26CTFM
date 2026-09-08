@@ -23,6 +23,7 @@ from torch.utils.data import DataLoader
 from torch.utils.data import Dataset
 from transforms import MASK_NAME
 from transforms import build_transform
+from transforms import get_defaults
 
 SUFFIXES = (".nii.gz", ".nii")
 DEFAULT_CHECKPOINT = os.environ.get(
@@ -64,11 +65,13 @@ class CTDataset(Dataset):
         *,
         antialias: bool = False,
         mask_labels: list[int] | None = None,
-        input_size: tuple[int, int, int] = (192, 192, 192),
+        input_size: tuple[int, int, int] | None = None,
     ):
         self.datalist = datalist
         self.mask_labels = mask_labels
-        self.input_size = input_size
+        # Read from the COLIPRI config so the placeholder returned for a failed
+        # case always matches the encoder's expected input shape.
+        self.input_size = tuple(input_size or get_defaults()["input_size"])  # type: ignore[arg-type]
         self.transform = build_transform(antialias=antialias)
         self.transform_roi = build_transform(
             use_mask=True, antialias=antialias, mask_labels=mask_labels
