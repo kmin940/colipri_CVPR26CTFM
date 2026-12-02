@@ -122,7 +122,7 @@ class CTDataset(Dataset):
                 "case_id": case_id,
                 "image": torch.zeros(1, *self.input_size),
                 "ok": False,
-                "model_affine": np.eye(4), "input_affine": np.eye(4), "path": item["image"],  # GRAD-CAM
+                "model_affine": np.eye(4), "input_affine": np.eye(4), "path": item["image"],  # # GRAD-CAM: geometry to put the token map back on the input grid
             }
         return {"case_id": case_id, "image": tensor, "ok": True,
                 # GRAD-CAM: geometry to put the token map back on the input grid
@@ -211,8 +211,7 @@ def main() -> None:
     # GRAD-CAM: the linear probe whose logit is explained, and the layers to watch
     ap.add_argument("--probe", required=True, help="linear-probe checkpoint (best_*.pth)")
     ap.add_argument("--layers", default="final_out",
-                    help="comma-separated: block0..block15 (blocks[i].norm1 output = input of block i) "
-                         "and/or final_out (eva.norm output); default final_out")
+                    help='comma-separated: e.g. "block3,block11,final_out"')
     args = ap.parse_args()
     if args.batch_size != 1 or args.amp:  # GRAD-CAM: one case at a time, fp32
         raise SystemExit("Grad-CAM runs with --batch_size 1 and without --amp")
@@ -262,7 +261,7 @@ def main() -> None:
     for batch in dataloader:
         images = batch["image"].to(device, non_blocking=True)
         images.requires_grad_(True)  # GRAD-CAM: the input is the only autograd leaf
-        with autocast, G.Watch(modules) as watch:  # GRAD-CAM: hooks on the watched layers
+        with autocast, G.Watch(modules) as watch:  # GRAD-CAM: register hooks on the watched layers
             embeddings = extract_features(model, images)
         # GRAD-CAM: logit of the probe on this embedding, backward, Grad-CAM per layer
         logit = G.probe_logit(probe, embeddings[0])
@@ -271,7 +270,8 @@ def main() -> None:
         token_grid = tuple(int(v) // 8 for v in images.shape[2:])  # (24, 24, 24)
         cams = {}
         for name, (a, g) in watch.activations_and_grads().items():
-            cam, signed = G.grad_cam(a[0], g[0])  # [13824 tokens, 864] -> [13824]
+            # in: a[0], g[0] [13824 tokens (24*24*24), 864 channels]; out: cam, signed [13824] -> reshaped (24, 24, 24)
+            cam, signed = G.grad_cam(a[0], g[0])
             cams[name] = (cam.reshape(token_grid), signed.reshape(token_grid))
         embeddings = embeddings.detach().float().cpu().numpy()
         if batch["ok"][0]:
